@@ -4,7 +4,11 @@
 
 See browser pages as structured information and optionally connect an AI client of your choice. The standalone Chrome extension can scan and highlight pages without an MCP connection.
 
-[Get the Developer Kit 1.2.0 — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ) · [YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
+Review the security examples below first. If Lenssence fits your needs, purchase the Developer Kit to customize and build on its source code for your own or your clients’ projects.
+
+**[Buy Lenssence Developer Kit 1.2.0 — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)**
+
+[YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
 
 ## Security in practice
 
