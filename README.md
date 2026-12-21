@@ -10,6 +10,32 @@ Explore the actual security code and test evidence below for Lenssence, a local-
 
 [YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
 
+## Live browser performance snapshots
+
+Measured on **21 December 2026, at approximately 08:35 ICT (UTC+7)** using Lenssence Lab in Chrome, with **AI View (Clean)** and **ALL (Full Structure)** selected. These are point-in-time observations of real websites, not synthetic benchmarks.
+
+| Website | DOM nodes | Generated blocks | Scan time | Filtered payload | Payload reduction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [CoinMarketCap](https://coinmarketcap.com/) | 4,833 | 1,386 | 627 ms | 193.01 KB | 86.3% |
+| [GitHub — VS Code Issues](https://github.com/microsoft/vscode/issues) | 1,877 | 518 | 224.9 ms | 85.85 KB | 84.0% |
+| [Wikipedia — GDP (nominal)](https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)) | 5,648 | 2,889 | 459.9 ms | 608.00 KB | 80.3% |
+
+The reduction is the **payload-size reduction reported by Lenssence at capture time**. It is not a measured reduction in model tokens, inference cost or end-to-end task latency. Scan time describes the scan itself, not total page load or AI execution time. Results vary with page state, hardware, filter settings and browser conditions.
+
+### CoinMarketCap — dynamic market data
+
+![CoinMarketCap inspected by Lenssence Lab, showing 4,833 DOM nodes, 1,386 blocks, 627 ms scan time and 86.3% payload reduction](assets/performance/coinmarketcap.png)
+
+### GitHub — dense issue navigation and controls
+
+![VS Code Issues inspected by Lenssence Lab, showing 1,877 DOM nodes, 518 blocks, 224.9 ms scan time and 84.0% payload reduction](assets/performance/github-vscode-issues.png)
+
+### Wikipedia — large structured document
+
+![Wikipedia GDP page inspected by Lenssence Lab, showing 5,648 DOM nodes, 2,889 blocks, 459.9 ms scan time and 80.3% payload reduction](assets/performance/wikipedia-gdp.png)
+
+The screenshots retain the actual developer overlay and measurement panel. Browser chrome and the connection credential field were removed for privacy; measurement values and website evidence were not altered. These are vendor-captured single-run snapshots, not an independently reproduced benchmark or a comparison with another browser automation product.
+
 ## Security in practice
 
 Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, with corresponding test evidence showing how these safeguards work in the product.
