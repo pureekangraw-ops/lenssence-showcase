@@ -6,9 +6,9 @@ See browser pages as structured information and optionally connect an AI client 
 
 [Get the Developer Kit 1.2.0 — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ) · [YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
 
-## Why trust an AI browser bridge?
+## Security in practice
 
-This public repository publishes selected **real source excerpts**, not a simulated implementation, so developers can inspect the security boundaries. The full commercial Developer Kit, search engine, scanner implementation and private operational configuration are not included.
+Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, with corresponding test evidence showing how these safeguards work in the product.
 
 ### 1. Pairing must create a revocable credential
 
