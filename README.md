@@ -14,6 +14,14 @@ Explore the actual security code and test evidence below for Lenssence, a local-
 
 Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, with corresponding test evidence showing how these safeguards work in the product.
 
+### Browse security examples
+
+- [Pairing and token storage](security-examples/01-pairing-token.md)
+- [Origin restrictions](security-examples/02-origin-restrictions.md)
+- [Unpair and token revocation](security-examples/03-unpair-revocation.md)
+- [Command and destructive action guards](security-examples/04-command-and-action-guards.md)
+- [Security test evidence](security-examples/05-tests.md)
+
 ### 1. Pairing must create a revocable credential
 
 A successful one-time-code pairing generates a random 192-bit token; the persisted pairing record contains its SHA-256 hash. The active-token lookup rejects revoked credentials.
