@@ -1,10 +1,10 @@
 # Lenssence Showcase
 
-**A local-first browser inspection and MCP bridge for AI-assisted workflows.**
+**Give AI access to the browser. Keep security in your hands.**
 
-See browser pages as structured information and optionally connect an AI client of your choice. The standalone Chrome extension can scan and highlight pages without an MCP connection.
+What happens to your browser data when an AI client connects? How can you revoke access? What prevents consequential actions from running without confirmation?
 
-Review the security examples below first. If Lenssence fits your needs, purchase the Developer Kit to customize and build on its source code for your own or your clients’ projects.
+Explore the actual security code and test evidence below for Lenssence, a local-first Chrome browser inspection and MCP bridge. If Lenssence fits your needs, purchase the Developer Kit and build your own AI-powered browser tools without starting from scratch.
 
 **[Buy Lenssence Developer Kit 1.2.0 — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)**
 
