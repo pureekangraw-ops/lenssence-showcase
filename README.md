@@ -6,9 +6,34 @@ What happens to your browser data when an AI client connects? How can you revoke
 
 Explore the actual security code and test evidence below for Lenssence, a local-first Chrome browser inspection and MCP bridge. If Lenssence fits your needs, purchase the Developer Kit and build your own AI-powered browser tools without starting from scratch.
 
-**[Buy Lenssence Developer Kit 1.2.0 — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)**
+**[Buy Lenssence Developer Kit v1.3.0 on Polar — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)**
 
 [YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
+
+## Lenssence Developer Kit v1.3.0 in Chrome
+
+The kit includes the Chrome extension source, the optional local MCP server, an interactive Test Arena and installation guides. Use desktop Chrome in Developer mode. The server and Arena require Node.js 20 or later.
+
+### Edit text in English and Thai
+
+The orange outline marks the rich text editor on Quill. The example shows both languages in one field.
+
+![Quill editor with English and Thai text and the Lenssence side panel](assets/v1.3.0/01-quill.png)
+
+### Find a link in a large table
+
+Lenssence highlights one link in a Wikipedia table. The side panel reports 4,658 blocks for this scan. Counts and timings vary by page and device.
+
+![Highlighted link in a Wikipedia table](assets/v1.3.0/02-wikipedia.png)
+
+### Check form fields before submitting
+
+The Selenium demo shows filled fields alongside a highlighted disabled input and a read-only input.
+
+![Selenium test form with a disabled input highlighted](assets/v1.3.0/03-web-form.png)
+
+**DevKit v1.3.0 ZIP SHA-256**  
+`24b6582e410ce561aa4572e10ec2add77c9ec78d119bd2dd6a11318e807b9624`
 
 ## Live browser performance snapshots
 
@@ -36,7 +61,7 @@ The reduction is the **payload-size reduction reported by Lenssence at capture t
 
 The screenshots retain the actual developer overlay and measurement panel. Browser chrome and the connection credential field were removed for privacy; measurement values and website evidence were not altered. These are vendor-captured single-run snapshots, not an independently reproduced benchmark or a comparison with another browser automation product.
 
-## Security in practice
+## Security in practice (v1.2.0 source excerpts)
 
 Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, with corresponding test evidence showing how these safeguards work in the product.
 
@@ -230,7 +255,7 @@ test('inline secrets in text are redacted', () => {
 });
 ```
 
-## Verification
+## Verification of the v1.2.0 archive
 
 On 2026-12-21, the original DevKit 1.2.0 archive was retrieved from the release storage and its SHA-256 matched the accompanying checksum manifest.
 
@@ -258,7 +283,7 @@ This is a focused vendor verification, not an external security audit or proof o
 
 ## About this repository
 
-The excerpts are provided for transparency and evaluation only. Copyright YGG METRO. No source-code redistribution or commercial license is granted by this showcase. The commercial Developer Kit is available through the checkout link above.
+The excerpts are provided for transparency and evaluation only. Copyright YGG METRO. No source-code redistribution or commercial license is granted by this showcase. The commercial Developer Kit is available through the purchase links above.
 
 Report suspected security issues privately to **admin@yggmetro.com**; do not include secrets or private page data in public issues.
 
