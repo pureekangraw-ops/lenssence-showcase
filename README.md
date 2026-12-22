@@ -8,7 +8,7 @@ Explore the actual security code and test evidence below for Lenssence, a local-
 
 **[Buy Lenssence Developer Kit v1.3.0 on Polar — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)**
 
-[YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy)
+[YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy#lenssence)
 
 ## Lenssence Developer Kit v1.3.0 in Chrome
 
@@ -37,6 +37,8 @@ The Selenium demo shows filled fields alongside a highlighted disabled input and
 
 ## Live browser performance snapshots
 
+These earlier Lenssence Lab measurements do not establish performance for the v1.3.0 release.
+
 Measured on **21 December 2026, at approximately 08:35 ICT (UTC+7)** using Lenssence Lab in Chrome, with **AI View (Clean)** and **ALL (Full Structure)** selected. These are point-in-time observations of real websites, not synthetic benchmarks.
 
 | Website | DOM nodes | Generated blocks | Scan time | Filtered payload | Payload reduction |
@@ -61,9 +63,9 @@ The reduction is the **payload-size reduction reported by Lenssence at capture t
 
 The screenshots retain the actual developer overlay and measurement panel. Browser chrome and the connection credential field were removed for privacy; measurement values and website evidence were not altered. These are vendor-captured single-run snapshots, not an independently reproduced benchmark or a comparison with another browser automation product.
 
-## Security in practice (v1.2.0 source excerpts)
+## Security in practice (v1.3.0 source excerpts)
 
-Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, with corresponding test evidence showing how these safeguards work in the product.
+Explore examples of the **security code inside Lenssence Developer Kit 1.3.0**, with corresponding test evidence showing how these safeguards work in the product.
 
 ### Browse security examples
 
@@ -77,7 +79,7 @@ Explore examples of the **security code inside Lenssence Developer Kit 1.2.0**, 
 
 A successful one-time-code pairing generates a random 192-bit token; the persisted pairing record contains its SHA-256 hash. The active-token lookup rejects revoked credentials.
 
-Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.2.0 archive.
+Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.3.0 archive.
 
 ```js
     fails = 0;
@@ -105,7 +107,7 @@ Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.2
 
 Browser web origins are rejected by the pairing origin policy. Once a pairing exists, its extension identity is bound to that pairing. The origin check alone is not authentication; non-browser clients still require credentials. The Chrome Web Store extension ID was not pinned in this archive.
 
-Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.2.0 archive.
+Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.3.0 archive.
 
 ```js
   /** Origin policy used for both /pair and the WebSocket upgrade. */
@@ -123,7 +125,7 @@ Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.2
 
 The extension distinguishes confirmed server-side revocation from an offline or failed revoke. Clearing local state alone is not proof that a remote credential has been revoked.
 
-Source: `packages/extension/src/background/service-worker.js`, lines 803–841 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/background/service-worker.js`, lines 852–890 in the DevKit 1.3.0 archive.
 
 ```js
           const hadToken = Boolean(cfg.token);
@@ -171,7 +173,7 @@ Source: `packages/extension/src/background/service-worker.js`, lines 803–841 i
 
 The bridge rejects commands outside its packaged allowlist. Actions classified as destructive require an explicit confirmation flag before execution. This is a guardrail, not a guarantee that classification can detect every risky action.
 
-Source: `packages/extension/src/background/service-worker.js`, lines 368–374 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/background/service-worker.js`, lines 404–410 in the DevKit 1.3.0 archive.
 
 ```js
     if (msg.method === 'tab.command') {
@@ -182,7 +184,7 @@ Source: `packages/extension/src/background/service-worker.js`, lines 368–374 i
         return;
       }
 ```
-Source: `packages/extension/src/content/executor.js`, lines 167–186 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/content/executor.js`, lines 304–323 in the DevKit 1.3.0 archive.
 
 ```js
     const isSubmitOp = action === 'SUBMIT' || (action === 'FILL' && Boolean(options.submit));
@@ -211,7 +213,7 @@ Source: `packages/extension/src/content/executor.js`, lines 167–186 in the Dev
 
 The following are excerpts of the original unit tests, with synthetic values. They are not a standalone runnable suite; the full test harness ships with the commercial DevKit.
 
-Source: `tests/unit/pairing.test.mjs`, lines 73–90 in the DevKit 1.2.0 archive.
+Source: `tests/unit/pairing.test.mjs`, lines 73–90 in the DevKit 1.3.0 archive.
 
 ```js
 test('revoke: token stops working, survives restart, new pairing gets new token, others unaffected', () => {
@@ -233,7 +235,7 @@ test('revoke: token stops working, survives restart, new pairing gets new token,
   assert.ok(!raw.includes(a.token), 'raw token is never stored');
 });
 ```
-Source: `tests/unit/privacy.test.mjs`, lines 24–40 in the DevKit 1.2.0 archive.
+Source: `tests/unit/privacy.test.mjs`, lines 24–40 in the DevKit 1.3.0 archive.
 
 ```js
 test('password / OTP / token-named inputs are classified sensitive', () => {
@@ -255,15 +257,9 @@ test('inline secrets in text are redacted', () => {
 });
 ```
 
-## Verification of the v1.2.0 archive
+## Verification of the v1.3.0 archive
 
-On 2026-12-21, the original DevKit 1.2.0 archive was retrieved from the release storage and its SHA-256 matched the accompanying checksum manifest.
-
-```text
-278c6a4085f2ad5916b7b052b1bf971a472853a21b9a98984b5c90061fea79bb  lenssence-pro-devkit-v1.2.0.zip
-```
-
-The targeted tests were executed from the extracted archive using:
+On 2026-12-22, we verified the SHA-256 of the Developer Kit ZIP against the value published above and ran the two test files below from the extracted archive.
 
 ```sh
 node --test tests/unit/pairing.test.mjs tests/unit/privacy.test.mjs

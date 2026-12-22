@@ -2,7 +2,7 @@
 
 A successful one-time-code pairing generates a random 192-bit token; the persisted pairing record contains its SHA-256 hash. The active-token lookup rejects revoked credentials.
 
-Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.2.0 archive.
+Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.3.0 archive.
 
 ```js
     fails = 0;

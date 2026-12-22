@@ -2,7 +2,7 @@
 
 The following are excerpts of the original unit tests, with synthetic values. They are not a standalone runnable suite; the full test harness ships with the commercial DevKit.
 
-Source: `tests/unit/pairing.test.mjs`, lines 73–90 in the DevKit 1.2.0 archive.
+Source: `tests/unit/pairing.test.mjs`, lines 73–90 in the DevKit 1.3.0 archive.
 
 ```js
 test('revoke: token stops working, survives restart, new pairing gets new token, others unaffected', () => {
@@ -24,7 +24,7 @@ test('revoke: token stops working, survives restart, new pairing gets new token,
   assert.ok(!raw.includes(a.token), 'raw token is never stored');
 });
 ```
-Source: `tests/unit/privacy.test.mjs`, lines 24–40 in the DevKit 1.2.0 archive.
+Source: `tests/unit/privacy.test.mjs`, lines 24–40 in the DevKit 1.3.0 archive.
 
 ```js
 test('password / OTP / token-named inputs are classified sensitive', () => {

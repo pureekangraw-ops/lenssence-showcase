@@ -2,7 +2,7 @@
 
 Browser web origins are rejected by the pairing origin policy. Once a pairing exists, its extension identity is bound to that pairing. The origin check alone is not authentication; non-browser clients still require credentials. The Chrome Web Store extension ID was not pinned in this archive.
 
-Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.2.0 archive.
+Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.3.0 archive.
 
 ```js
   /** Origin policy used for both /pair and the WebSocket upgrade. */

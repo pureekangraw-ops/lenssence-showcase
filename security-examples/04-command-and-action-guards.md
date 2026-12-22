@@ -2,7 +2,7 @@
 
 The bridge rejects commands outside its packaged allowlist. Actions classified as destructive require an explicit confirmation flag before execution. This is a guardrail, not a guarantee that classification can detect every risky action.
 
-Source: `packages/extension/src/background/service-worker.js`, lines 368–374 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/background/service-worker.js`, lines 404–410 in the DevKit 1.3.0 archive.
 
 ```js
     if (msg.method === 'tab.command') {
@@ -13,7 +13,7 @@ Source: `packages/extension/src/background/service-worker.js`, lines 368–374 i
         return;
       }
 ```
-Source: `packages/extension/src/content/executor.js`, lines 167–186 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/content/executor.js`, lines 304–323 in the DevKit 1.3.0 archive.
 
 ```js
     const isSubmitOp = action === 'SUBMIT' || (action === 'FILL' && Boolean(options.submit));

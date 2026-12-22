@@ -2,7 +2,7 @@
 
 The extension distinguishes confirmed server-side revocation from an offline or failed revoke. Clearing local state alone is not proof that a remote credential has been revoked.
 
-Source: `packages/extension/src/background/service-worker.js`, lines 803–841 in the DevKit 1.2.0 archive.
+Source: `packages/extension/src/background/service-worker.js`, lines 852–890 in the DevKit 1.3.0 archive.
 
 ```js
           const hadToken = Boolean(cfg.token);
