@@ -1,285 +1,73 @@
-# Lenssence Showcase
+# Lenssence Developer Kit v1.3.1
 
-**Give AI access to the browser. Keep security in your hands.**
+**Security & Stability Update** · Desktop Chrome · Local MCP server · **$49 one-time**
 
-What happens to your browser data when an AI client connects? How can you revoke access? What prevents consequential actions from running without confirmation?
+Build a browser assistant or a QA workflow that can show you the exact link it found before you click. Start with the Chrome extension, then pair the included local server to use your own MCP client.
 
-Explore the actual security code and test evidence below for Lenssence, a local-first Chrome browser inspection and MCP bridge. If Lenssence fits your needs, purchase the Developer Kit and build your own AI-powered browser tools without starting from scratch.
+**[Buy on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)** · [Update an existing installation](#updating-from-130)
 
-**[Buy Lenssence Developer Kit v1.3.0 on Polar — $49 one-time](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)**
+## From 1.3.0 to 1.3.1
 
-[YGG METRO](https://yggmetro.com) · [Support](https://yggmetro.com/support) · [Privacy](https://yggmetro.com/privacy#lenssence)
+| Date (UTC) | Milestone | What changed for developers |
+| --- | --- | --- |
+| 2026-12-22 | **1.3.0** · [Archive verification](security-examples/05-tests.md) | The original kit demonstrated bilingual editing, link highlighting and form inspection. We verified 13 targeted checks against its ZIP. |
+| 2026-12-23 | **1.3.1** · Security & Stability Update | Screenshot requests check the target tab. Toggle actions have tighter controls. The matching extension and server verify bridge commands. |
+| 2026-12-24 | **1.3.1** · Storefront check | Both store listings showed the update at the original $49 price. Existing buyers can use their original purchase channel. |
 
-## Lenssence Developer Kit v1.3.0 in Chrome
+**Why the tab check matters.** Suppose your QA client requests a screenshot of a test page while you're reading email in another tab. With tab activation disabled, Lenssence declines the request and returns no image. Switch back to the test page and try again.
 
-The kit includes the Chrome extension source, the optional local MCP server, an interactive Test Arena and installation guides. Use desktop Chrome in Developer mode. The server and Arena require Node.js 20 or later.
+[Original 1.3.0 launch on Product Hunt](https://www.producthunt.com/products/lenssence-developer-kit-1-3-0) · [Verification history](security-examples/05-tests.md)
 
-### Edit text in English and Thai
+## Find a link without clicking it
 
-The orange outline marks the rich text editor on Quill. The example shows both languages in one field.
+Open a page you have permission to inspect. In your MCP client, replace `42` with the tab ID from `lenssence_list_tabs`. This sample tool call highlights a matching link so you can review it.
 
-![Quill editor with English and Thai text and the Lenssence side panel](assets/v1.3.0/01-quill.png)
-
-### Find a link in a large table
-
-Lenssence highlights one link in a Wikipedia table. The side panel reports 4,658 blocks for this scan. Counts and timings vary by page and device.
-
-![Highlighted link in a Wikipedia table](assets/v1.3.0/02-wikipedia.png)
-
-### Check form fields before submitting
-
-The Selenium demo shows filled fields alongside a highlighted disabled input and a read-only input.
-
-![Selenium test form with a disabled input highlighted](assets/v1.3.0/03-web-form.png)
-
-**DevKit v1.3.0 ZIP SHA-256**  
-`24b6582e410ce561aa4572e10ec2add77c9ec78d119bd2dd6a11318e807b9624`
-
-## Live browser performance snapshots
-
-These earlier Lenssence Lab measurements do not establish performance for the v1.3.0 release.
-
-Measured on **21 December 2026, at approximately 08:35 ICT (UTC+7)** using Lenssence Lab in Chrome, with **AI View (Clean)** and **ALL (Full Structure)** selected. These are point-in-time observations of real websites, not synthetic benchmarks.
-
-| Website | DOM nodes | Generated blocks | Scan time | Filtered payload | Payload reduction |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [CoinMarketCap](https://coinmarketcap.com/) | 4,833 | 1,386 | 627 ms | 193.01 KB | 86.3% |
-| [GitHub — VS Code Issues](https://github.com/microsoft/vscode/issues) | 1,877 | 518 | 224.9 ms | 85.85 KB | 84.0% |
-| [Wikipedia — GDP (nominal)](https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)) | 5,648 | 2,889 | 459.9 ms | 608.00 KB | 80.3% |
-
-The reduction is the **payload-size reduction reported by Lenssence at capture time**. It is not a measured reduction in model tokens, inference cost or end-to-end task latency. Scan time describes the scan itself, not total page load or AI execution time. Results vary with page state, hardware, filter settings and browser conditions.
-
-### CoinMarketCap — dynamic market data
-
-![CoinMarketCap inspected by Lenssence Lab, showing 4,833 DOM nodes, 1,386 blocks, 627 ms scan time and 86.3% payload reduction](assets/performance/coinmarketcap.png)
-
-### GitHub — dense issue navigation and controls
-
-![VS Code Issues inspected by Lenssence Lab, showing 1,877 DOM nodes, 518 blocks, 224.9 ms scan time and 84.0% payload reduction](assets/performance/github-vscode-issues.png)
-
-### Wikipedia — large structured document
-
-![Wikipedia GDP page inspected by Lenssence Lab, showing 5,648 DOM nodes, 2,889 blocks, 459.9 ms scan time and 80.3% payload reduction](assets/performance/wikipedia-gdp.png)
-
-The screenshots retain the actual developer overlay and measurement panel. Browser chrome and the connection credential field were removed for privacy; measurement values and website evidence were not altered. These are vendor-captured single-run snapshots, not an independently reproduced benchmark or a comparison with another browser automation product.
-
-## Security in practice (v1.3.0 source excerpts)
-
-Explore examples of the **security code inside Lenssence Developer Kit 1.3.0**, with corresponding test evidence showing how these safeguards work in the product.
-
-### Browse security examples
-
-- [Pairing and token storage](security-examples/01-pairing-token.md)
-- [Origin restrictions](security-examples/02-origin-restrictions.md)
-- [Unpair and token revocation](security-examples/03-unpair-revocation.md)
-- [Command and destructive action guards](security-examples/04-command-and-action-guards.md)
-- [Security test evidence](security-examples/05-tests.md)
-
-### 1. Pairing must create a revocable credential
-
-A successful one-time-code pairing generates a random 192-bit token; the persisted pairing record contains its SHA-256 hash. The active-token lookup rejects revoked credentials.
-
-Source: `packages/mcp-server/src/pairing.mjs`, lines 136–154 in the DevKit 1.3.0 archive.
-
-```js
-    fails = 0;
-    const token = crypto.randomBytes(24).toString('base64url');
-    const id = crypto.randomUUID();
-    const data = load();
-    data.pairings.push({ id, tokenHash: sha256(token), extensionId: extId, createdAt: new Date(t).toISOString(), revokedAt: null });
-    save(data);
-    rotateCode(); // single use
-    return { ok: true, status: 200, token, pairingId: id, extensionId: extId };
-  }
-
-  /** Returns the active pairing for a token, or null if unknown or revoked. */
-  function verifyToken(token) {
-    if (!token) return null;
-    const h = sha256(token);
-    for (const p of load().pairings) {
-      if (safeEq(p.tokenHash, h)) return p.revokedAt ? null : p;
-    }
-    return null;
-  }
+```json
+{
+  "name": "lenssence_scan",
+  "arguments": { "tabId": 42, "mode": "LINK", "highlightQuery": "Learn more", "highlight": true }
+}
 ```
 
-### 2. Pairing origin restrictions
+![Lenssence highlighting one link in a Wikipedia table in the 1.3.0 interface](assets/v1.3.0/02-wikipedia.png)
 
-Browser web origins are rejected by the pairing origin policy. Once a pairing exists, its extension identity is bound to that pairing. The origin check alone is not authentication; non-browser clients still require credentials. The Chrome Web Store extension ID was not pinned in this archive.
+*The 1.3.0 interface showing a table lookup. The sample above uses a different link label.*
 
-Source: `packages/mcp-server/src/pairing.mjs`, lines 107–115 in the DevKit 1.3.0 archive.
+<details>
+<summary>More 1.3.0 examples · bilingual editing and form inspection</summary>
 
-```js
-  /** Origin policy used for both /pair and the WebSocket upgrade. */
-  function originAllowed(origin, pairedExtensionId = null) {
-    if (origin == null || origin === '') return true; // non-browser client; token still required
-    const id = parseExtensionOrigin(origin);
-    if (!id) return false; // web pages / other schemes can never talk to the bridge
-    if (pairedExtensionId) return id === pairedExtensionId;
-    if (allow.size) return allow.has(id);
-    return true; // no pinned ID yet: the one-time code is the proof; the ID is then bound to the pairing
-  }
-```
+![English and Thai text in a Quill editor with the Lenssence side panel](assets/v1.3.0/01-quill.png)
 
-### 3. Unpair reports what actually happened
+![A disabled field highlighted on a Selenium test form](assets/v1.3.0/03-web-form.png)
 
-The extension distinguishes confirmed server-side revocation from an offline or failed revoke. Clearing local state alone is not proof that a remote credential has been revoked.
+</details>
 
-Source: `packages/extension/src/background/service-worker.js`, lines 852–890 in the DevKit 1.3.0 archive.
+## What comes with the kit
 
-```js
-          const hadToken = Boolean(cfg.token);
-          let revokedOnServer = false;
-          let revokeError = null;
-          let revokeStatus = null;
-          if (hadToken) {
-            try {
-              const r = await fetch(`${httpUrl}/pair/revoke`, {
-                method: 'POST',
-                headers: { Authorization: `Bearer ${cfg.token}` },
-              });
-              revokeStatus = r.status;
-              if (r.ok) {
-                revokedOnServer = true;
-              } else if (r.status === 401) {
-                revokeError = 'Server returned HTTP 401 (token was not accepted for revocation — it may already be revoked or be an unrecognized legacy bridgeToken)';
-              } else {
-                revokeError = `Server returned HTTP ${r.status} while revoking token`;
-              }
-            } catch {
-              revokeError = 'Could not reach server to revoke token';
-            }
-          }
-          await chrome.storage.local.set({ mcpConfig: { ...cfg, token: '', pairingId: '', explicit: false } });
-          await refreshEntitlement(true);
-          await connectMcpBridge(true);
-          if (!hadToken) {
-            sendResponse({ ok: true, nothingToRevoke: true, revokedOnServer: false, status: mcpState.status });
-          } else if (revokedOnServer) {
-            sendResponse({ ok: true, revokedOnServer: true, status: mcpState.status });
-          } else {
-            sendResponse({
-              ok: false,
-              localCleared: true,
-              revokedOnServer: false,
-              serverStatus: revokeStatus,
-              status: mcpState.status,
-              error: `${revokeError}. Local token was cleared, but run "lenssence-pro revoke --all" on the server to ensure access is revoked.`,
-            });
-          }
-```
+- Editable Chrome extension and local MCP server source, an interactive Test Arena, automated tests and installation guides.
+- A commercial developer license for personal, business and client projects. Keep the required notices. Redistribution or resale of the kit or lightly modified copies as a standalone source product is prohibited. See the included LICENSE.
+- Local DevKit features without a separate activation key. Hosting, managed relays and third-party AI subscriptions are separate.
 
-### 4. Packaged commands and destructive action confirmation
+Use Developer mode in desktop Chrome. The server and Arena require Node.js 20+ and a terminal. Browser tests also require Playwright and browser binaries.
 
-The bridge rejects commands outside its packaged allowlist. Actions classified as destructive require an explicit confirmation flag before execution. This is a guardrail, not a guarantee that classification can detect every risky action.
+## Updating from 1.3.0
 
-Source: `packages/extension/src/background/service-worker.js`, lines 404–410 in the DevKit 1.3.0 archive.
+1. Open your Polar customer portal or original itch.io download page. If the new file is missing, contact [admin@yggmetro.com](mailto:admin@yggmetro.com) before paying again.
+2. Verify `lenssence-pro-devkit-v1.3.1.zip` against the reference below. Back up your edits, stop the old server and extract into a new folder.
+3. Disable the older extension and load `packages/extension` from the new ZIP. Follow `docs/INSTALLATION.md` to start the matching server and pair it. Try the Test Arena before migrating your changes.
 
-```js
-    if (msg.method === 'tab.command') {
-      const { tabId, command } = msg.params || {};
-      const cmdType = command && typeof command === 'object' ? command.type : null;
-      if (!ALLOWED_BRIDGE_COMMANDS.has(cmdType)) {
-        reply(false, `Command not permitted: ${String(cmdType).slice(0, 60)}`);
-        return;
-      }
-```
-Source: `packages/extension/src/content/executor.js`, lines 304–323 in the DevKit 1.3.0 archive.
+**Reference ZIP** · 235,990 bytes · 69 files
+**SHA-256**
+`f2ae12a36b20197431130e4f7c6289e082efc6c293560575582daf342c5396ec`
 
-```js
-    const isSubmitOp = action === 'SUBMIT' || (action === 'FILL' && Boolean(options.submit));
-    if (
-      (action === 'CLICK' ||
-        action === 'OPEN' ||
-        isSubmitOp ||
-        action === 'NEXT' ||
-        action === 'PREVIOUS' ||
-        action === 'EXPAND' ||
-        action === 'COLLAPSE') &&
-      isDestructiveTarget(el, inspection, isSubmitOp) &&
-      !options.confirmDestructive
-    ) {
-      return {
-        ok: false,
-        executed: false,
-        status: 'CONFIRMATION_REQUIRED',
-        action: inspection,
-        error: 'Destructive action requires confirmDestructive=true',
-      };
-    }
-```
+The extracted 1.3.1 package passed 75 unit tests on Linux with Node.js 24. All 11 Arena missions and the MCP and regression suites passed in Playwright Chromium. See [test scope and prior results](security-examples/05-tests.md).
 
-### 5. Reviewable tests
+## Working with browser data
 
-The following are excerpts of the original unit tests, with synthetic values. They are not a standalone runnable suite; the full test harness ships with the commercial DevKit.
+Review visible text, URLs, forms and screenshots before sharing. Masking has limits. An AI client may forward data to its provider. Use trusted clients and inspect actions before approving them.
 
-Source: `tests/unit/pairing.test.mjs`, lines 73–90 in the DevKit 1.3.0 archive.
+[Pairing](security-examples/01-pairing-token.md) · [Connection boundaries](security-examples/02-origin-restrictions.md) · [Unpairing](security-examples/03-unpair-revocation.md) · [Action checks](security-examples/04-command-and-action-guards.md)
 
-```js
-test('revoke: token stops working, survives restart, new pairing gets new token, others unaffected', () => {
-  const dir = tmpDir();
-  const pm = createPairingManager({ configDir: dir });
-  const a = pm.pair(pm.currentCode().code, EXT_A);
-  const b = pm.pair(pm.currentCode().code, EXT_B);
-  assert.ok(pm.verifyToken(a.token));
-  assert.ok(pm.verifyToken(b.token));
-  pm.revoke(a.pairingId);
-  assert.equal(pm.verifyToken(a.token), null);
-  assert.ok(pm.verifyToken(b.token), 'other pairing unaffected');
-  const restarted = createPairingManager({ configDir: dir });
-  assert.equal(restarted.verifyToken(a.token), null, 'revoked token stays revoked after restart');
-  const a2 = restarted.pair(restarted.currentCode().code, EXT_A);
-  assert.notEqual(a2.token, a.token);
-  assert.ok(restarted.verifyToken(a2.token));
-  const raw = fs.readFileSync(path.join(dir, 'pairings.json'), 'utf8');
-  assert.ok(!raw.includes(a.token), 'raw token is never stored');
-});
-```
-Source: `tests/unit/privacy.test.mjs`, lines 24–40 in the DevKit 1.3.0 archive.
+This showcase is for evaluation. Purchasing the Developer Kit provides the full source and license. For support or private security reports, email [admin@yggmetro.com](mailto:admin@yggmetro.com) without credentials or private page content.
 
-```js
-test('password / OTP / token-named inputs are classified sensitive', () => {
-  assert.equal(types.isSensitiveField(fakeInput({ type: 'password' })), true);
-  assert.equal(types.isSensitiveField(fakeInput({ type: 'text', autocomplete: 'one-time-code' })), true);
-  assert.equal(types.isSensitiveField(fakeInput({ type: 'text', name: 'api_key' })), true);
-  assert.equal(types.isSensitiveField(fakeInput({ type: 'text', name: 'city' })), false);
-});
-
-test('URLs have sensitive query and hash parameters scrubbed', () => {
-  const out = types.sanitizeUrlSecrets('https://example.test/cb?token=FAKE123&q=shoes#access_token=FAKE456');
-  assert.ok(!out.includes('FAKE123') && !out.includes('FAKE456'), out);
-  assert.ok(out.includes('q=shoes'));
-});
-
-test('inline secrets in text are redacted', () => {
-  const out = types.redactInlineSecrets('Authorization: Bearer abcdefghijklmnopqrstuvwxyz0123456789 end');
-  assert.ok(!out.includes('abcdefghijklmnopqrstuvwxyz0123456789'), out);
-});
-```
-
-## Verification of the v1.3.0 archive
-
-On 2026-12-22, we verified the SHA-256 of the Developer Kit ZIP against the value published above and ran the two test files below from the extracted archive.
-
-```sh
-node --test tests/unit/pairing.test.mjs tests/unit/privacy.test.mjs
-```
-
-**Result: 13 passed, 0 failed.** Coverage included code rotation, rejected origins, token revocation across restart, legacy credential revocation, live WebSocket closure, known sensitive field/URL/text redaction, manifest checks and checks for remote-code primitives.
-
-This is a focused vendor verification, not an external security audit or proof of every possible threat. We did not rerun the full regression suite for this showcase.
-
-## Security boundaries and limitations
-
-- Standalone mode does not require an AI connection; when you connect an AI client, requested page data may be transmitted to that client and subject to its own privacy practices.
-- Sensitive-field and text masking is heuristic; it cannot reliably recognize every secret, including information rendered in images or canvas.
-- A compromised device or local OS account is outside this protection boundary.
-- Unpairing while the server is unavailable clears the local token but may require server-side revocation.
-- The confirmation flag is an application-level requirement; it does not replace your own review of consequential actions.
-
-## About this repository
-
-The excerpts are provided for transparency and evaluation only. Copyright YGG METRO. No source-code redistribution or commercial license is granted by this showcase. The commercial Developer Kit is available through the purchase links above.
-
-Report suspected security issues privately to **admin@yggmetro.com**; do not include secrets or private page data in public issues.
-
+[Privacy](https://yggmetro.com/privacy#lenssence) · [Support](https://yggmetro.com/support) · [YGG METRO](https://yggmetro.com)
