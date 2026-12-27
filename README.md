@@ -8,9 +8,13 @@ Build a browser assistant or a QA workflow that can show you the exact link it f
 
 ## What's new in 1.3.2
 
-- Keep your full-page results while inspecting one section.
-- See when a form field fails to retain the entered value.
-- Run a manual scan on demand.
+| QA task | What you can check in 1.3.2 |
+| --- | --- |
+| Inspect a checkout form | Focus on the form and keep the full-page results available for the next step. |
+| Verify a field after typing | See if the field lost the value you entered, so you can stop before submitting. |
+| Check a page after it changes | Run a manual scan when the new content is visible. |
+
+**Try it on a test form.** Scan the page, inspect the form, and enter a sample quantity such as `3`. Check whether the field kept the value. If the page updates the order summary, scan again and compare the quantity with the summary before submitting.
 
 [Get 1.3.2 on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ). On itch.io, check the download filename for the available version.
 
