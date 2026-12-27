@@ -1,18 +1,27 @@
-# Lenssence Developer Kit v1.3.1
+# Lenssence Developer Kit v1.3.2
 
-**Security & Stability Update** · Desktop Chrome · Local MCP server · **$49 one-time**
+**Scan and form reliability update** · Desktop Chrome · Local MCP server · **$49 one-time**
 
 Build a browser assistant or a QA workflow that can show you the exact link it found before you click. Start with the Chrome extension, then pair the included local server to use your own MCP client.
 
 **[Buy on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)** · [Update an existing installation](#updating-from-130)
 
-## From 1.3.0 to 1.3.1
+## What's new in 1.3.2
+
+- Keep your full-page results while inspecting one section.
+- See when a form field fails to retain the entered value.
+- Run a manual scan on demand.
+
+[Get 1.3.2 on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ). On itch.io, check the download filename for the available version.
+
+## Release history
 
 | Date (UTC) | Milestone | What changed for developers |
 | --- | --- | --- |
 | 2026-12-22 | **1.3.0** · [Archive verification](security-examples/05-tests.md) | The original kit demonstrated bilingual editing, link highlighting and form inspection. We verified 13 targeted checks against its ZIP. |
 | 2026-12-23 | **1.3.1** · Security & Stability Update | Screenshot requests check the target tab. Toggle actions have tighter controls. The matching extension and server verify bridge commands. |
 | 2026-12-24 | **1.3.1** · Storefront check | Both store listings showed the update at the original $49 price. Existing buyers can use their original purchase channel. |
+| 2026-12-27 | **1.3.2** · Polar | Scoped scans and clearer feedback when filling forms. |
 
 **Why the tab check matters.** Suppose your QA client requests a screenshot of a test page while you're reading email in another tab. With tab activation disabled, Lenssence declines the request and returns no image. Switch back to the test page and try again.
 
@@ -53,14 +62,14 @@ Use Developer mode in desktop Chrome. The server and Arena require Node.js 20+ a
 ## Updating from 1.3.0
 
 1. Open your Polar customer portal or original itch.io download page. If the new file is missing, contact [admin@yggmetro.com](mailto:admin@yggmetro.com) before paying again.
-2. Verify `lenssence-pro-devkit-v1.3.1.zip` against the reference below. Back up your edits, stop the old server and extract into a new folder.
+2. Verify `lenssence-pro-devkit-v1.3.2.zip` against the reference below. Back up your edits, stop the old server and extract into a new folder.
 3. Disable the older extension and load `packages/extension` from the new ZIP. Follow `docs/INSTALLATION.md` to start the matching server and pair it. Try the Test Arena before migrating your changes.
 
-**Reference ZIP** · 235,990 bytes · 69 files
+**Reference ZIP** · 256,635 bytes · 70 files
 **SHA-256**
-`f2ae12a36b20197431130e4f7c6289e082efc6c293560575582daf342c5396ec`
+`f4c7ac2ca23a11962bb6659aefb1a3c5460a5a715d8802093583253d8c528faf`
 
-The extracted 1.3.1 package passed 75 unit tests on Linux with Node.js 24. All 11 Arena missions and the MCP and regression suites passed in Playwright Chromium. See [test scope and prior results](security-examples/05-tests.md).
+The extracted 1.3.2 ZIP passed 78 unit tests on Linux with Node.js 24. Browser end-to-end tests have not been verified for this build. [Earlier test results](security-examples/05-tests.md).
 
 ## Working with browser data
 
