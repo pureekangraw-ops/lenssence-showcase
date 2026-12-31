@@ -1,22 +1,23 @@
-# Lenssence Developer Kit v1.3.2
+# Lenssence Developer Kit v1.3.3
 
-**Scan and form reliability update** · Desktop Chrome · Local MCP server · **$49 one-time**
+**Scan and editor-input reliability update** · Desktop Chrome · Local MCP server · **One-time purchase**
 
 Build a browser assistant or a QA workflow that can show you the exact link it found before you click. Start with the Chrome extension, then pair the included local server to use your own MCP client.
 
-**[Buy on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)** · [Update an existing installation](#updating-from-130)
+**[Buy on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ)** · **[Buy on itch.io](https://yggmetro.itch.io/lenssence-developer-kit)** · [Update an existing installation](#updating-an-existing-installation)
 
-## What's new in 1.3.2
+## What's new in 1.3.3
 
-| QA task | What you can check in 1.3.2 |
+| QA task | What you can check in 1.3.3 |
 | --- | --- |
 | Inspect a checkout form | Focus on the form and keep the full-page results available for the next step. |
 | Verify a field after typing | See if the field lost the value you entered, so you can stop before submitting. |
 | Check a page after it changes | Run a manual scan when the new content is visible. |
+| Inspect a supported terminal or code editor | Improved input handling for supported terminal and code-editor widgets. Test the interaction in your own environment before relying on it. |
 
 **Try it on a test form.** Scan the page, inspect the form, and enter a sample quantity such as `3`. Check whether the field kept the value. If the page updates the order summary, scan again and compare the quantity with the summary before submitting.
 
-[Get 1.3.2 on Polar](https://buy.polar.sh/polar_cl_KPrtj0SpM76NYWjr7mbVDe6T3YoNk6y388qef2yjoLZ). On itch.io, check the download filename for the available version.
+The v1.3.3 Developer Kit is available through the storefront links above. Check the current price at checkout, and verify the download against the SHA-256 reference below.
 
 ## Release history
 
@@ -26,6 +27,7 @@ Build a browser assistant or a QA workflow that can show you the exact link it f
 | 2026-12-23 | **1.3.1** · Security & Stability Update | Screenshot requests check the target tab. Toggle actions have tighter controls. The matching extension and server verify bridge commands. |
 | 2026-12-24 | **1.3.1** · Storefront check | Both store listings showed the update at the original $49 price. Existing buyers can use their original purchase channel. |
 | 2026-12-27 | **1.3.2** · Polar | Scoped scans and clearer feedback when filling forms. |
+| 2026-12-31 | **1.3.3** · Developer Kit | Editor-input handling improvements and a refreshed commercial package. |
 
 **Why the tab check matters.** Suppose your QA client requests a screenshot of a test page while you're reading email in another tab. With tab activation disabled, Lenssence declines the request and returns no image. Switch back to the test page and try again.
 
@@ -57,23 +59,26 @@ Open a page you have permission to inspect. In your MCP client, replace `42` wit
 
 ## What comes with the kit
 
-- Editable Chrome extension and local MCP server source, an interactive Test Arena, automated tests and installation guides.
+- Editable Chrome extension and local MCP server source, an interactive Test Arena, automated tests and a Quickstart in the included README.
 - A commercial developer license for personal, business and client projects. Keep the required notices. Redistribution or resale of the kit or lightly modified copies as a standalone source product is prohibited. See the included LICENSE.
 - Local DevKit features without a separate activation key. Hosting, managed relays and third-party AI subscriptions are separate.
 
 Use Developer mode in desktop Chrome. The server and Arena require Node.js 20+ and a terminal. Browser tests also require Playwright and browser binaries.
 
-## Updating from 1.3.0
+## Updating an existing installation
 
 1. Open your Polar customer portal or original itch.io download page. If the new file is missing, contact [admin@yggmetro.com](mailto:admin@yggmetro.com) before paying again.
-2. Verify `lenssence-pro-devkit-v1.3.2.zip` against the reference below. Back up your edits, stop the old server and extract into a new folder.
-3. Disable the older extension and load `packages/extension` from the new ZIP. Follow `docs/INSTALLATION.md` to start the matching server and pair it. Try the Test Arena before migrating your changes.
+2. Verify the v1.3.3 Developer Kit ZIP against the reference below. Back up your edits, stop the old server and extract into a new folder.
+3. Disable the older extension and load `packages/extension` from the new ZIP. Follow the Quickstart in the included `README.md` to start the matching server and pair it. Try the Test Arena before migrating your changes.
 
-**Reference ZIP** · 256,635 bytes · 70 files
+**v1.3.3 reference Developer Kit ZIP** · 220,532 bytes
+
 **SHA-256**
-`f4c7ac2ca23a11962bb6659aefb1a3c5460a5a715d8802093583253d8c528faf`
+`29a1ee85b4985664a2cb804774299c4368598c20d225e13fd629496c2530c834`
 
-The extracted 1.3.2 ZIP passed 78 unit tests on Linux with Node.js 24. Browser end-to-end tests have not been verified for this build. [Earlier test results](security-examples/05-tests.md).
+The reference checksum verifies package identity, not browser performance or buyer-side end-to-end acceptance.
+
+The earlier v1.3.2 ZIP (256,635 bytes, 70 files; SHA-256 `f4c7ac2ca23a11962bb6659aefb1a3c5460a5a715d8802093583253d8c528faf`) passed 78 unit tests on Linux with Node.js 24. Browser end-to-end testing for that build was not verified. These results do not establish test coverage for v1.3.3. [Earlier test results](security-examples/05-tests.md).
 
 ## Working with browser data
 
