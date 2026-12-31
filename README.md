@@ -1,6 +1,6 @@
 # Lenssence Developer Kit v1.3.3
 
-**Scan and editor-input reliability update** · Desktop Chrome · Local MCP server · **One-time purchase**
+**Scan, navigation and editor-input reliability update** · Desktop Chrome · Local MCP server · **US$19 one-time purchase**
 
 Build a browser assistant or a QA workflow that can show you the exact link it found before you click. Start with the Chrome extension, then pair the included local server to use your own MCP client.
 
@@ -13,11 +13,12 @@ Build a browser assistant or a QA workflow that can show you the exact link it f
 | Inspect a checkout form | Focus on the form and keep the full-page results available for the next step. |
 | Verify a field after typing | See if the field lost the value you entered, so you can stop before submitting. |
 | Check a page after it changes | Run a manual scan when the new content is visible. |
+| Follow a link or change pages | Improved destination verification after navigation. If an action's result is uncertain, inspect the current page before retrying to avoid duplicate actions. |
 | Inspect a supported terminal or code editor | Improved input handling for supported terminal and code-editor widgets. Test the interaction in your own environment before relying on it. |
 
 **Try it on a test form.** Scan the page, inspect the form, and enter a sample quantity such as `3`. Check whether the field kept the value. If the page updates the order summary, scan again and compare the quantity with the summary before submitting.
 
-The v1.3.3 Developer Kit is available through the storefront links above. Check the current price at checkout, and verify the download against the SHA-256 reference below.
+The v1.3.3 Developer Kit is available for US$19 through the storefront links above (US$19 minimum on itch.io). No discount code is needed; earlier launch offers have ended. Verify the download against the SHA-256 reference below.
 
 ## Release history
 
@@ -27,7 +28,7 @@ The v1.3.3 Developer Kit is available through the storefront links above. Check 
 | 2026-12-23 | **1.3.1** · Security & Stability Update | Screenshot requests check the target tab. Toggle actions have tighter controls. The matching extension and server verify bridge commands. |
 | 2026-12-24 | **1.3.1** · Storefront check | Both store listings showed the update at the original $49 price. Existing buyers can use their original purchase channel. |
 | 2026-12-27 | **1.3.2** · Polar | Scoped scans and clearer feedback when filling forms. |
-| 2026-12-31 | **1.3.3** · Developer Kit | Editor-input handling improvements and a refreshed commercial package. |
+| 2026-12-31 | **1.3.3** · Developer Kit | Editor-input handling improvements, destination verification after navigation and a refreshed commercial package. |
 
 **Why the tab check matters.** Suppose your QA client requests a screenshot of a test page while you're reading email in another tab. With tab activation disabled, Lenssence declines the request and returns no image. Switch back to the test page and try again.
 
